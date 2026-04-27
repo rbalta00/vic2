@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>Generador de pases | XV Hannia Victoria</title>
+
+  <style>
+    :root{
+      --azul-baby:#dff5ff;
+      --azul:#76c8f2;
+      --azul-profundo:#123952;
+      --oro:#d8b76a;
+      --texto:#263743;
+      --glass:rgba(255,255,255,.74);
+      --shadow:0 22px 55px rgba(18,57,82,.18);
+      --shadow-soft:0 10px 30px rgba(18,57,82,.10);
+      --radius:28px;
+      --script:"Brush Script MT","Segoe Script","Lucida Handwriting",Georgia,serif;
+      --serif:Georgia,"Times New Roman",serif;
+      --sans:Arial,Helvetica,sans-serif;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0;}
+
+    body{
+      min-height:100vh;
+      font-family:var(--sans);
+      color:var(--texto);
+      background:
+        radial-gradient(circle at 10% 5%, rgba(255,255,255,.95), transparent 27%),
+        radial-gradient(circle at 90% 12%, rgba(255,243,248,.85), transparent 24%),
+        linear-gradient(145deg,#f7fdff 0%,var(--azul-baby) 48%,#ffffff 100%);
+      overflow-x:hidden;
+    }
+
+    .falling-rain{
+      position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;
+    }
+
+    .falling-rain span{
+      position:absolute;top:-70px;font-size:clamp(20px, 3vw, 38px);
+      opacity:.14;filter:drop-shadow(0 8px 12px rgba(18,57,82,.12));
+      animation:fall linear infinite;
+    }
+
+    .falling-rain span:nth-child(1){left:3%; animation-duration:12s; animation-delay:0s;}
+    .falling-rain span:nth-child(2){left:12%; animation-duration:16s; animation-delay:2s;}
+    .falling-rain span:nth-child(3){left:22%; animation-duration:13s; animation-delay:5s;}
+    .falling-rain span:nth-child(4){left:34%; animation-duration:18s; animation-delay:1s;}
+    .falling-rain span:nth-child(5){left:46%; animation-duration:14s; animation-delay:4s;}
+    .falling-rain span:nth-child(6){left:58%; animation-duration:20s; animation-delay:0s;}
+    .falling-rain span:nth-child(7){left:70%; animation-duration:15s; animation-delay:6s;}
+    .falling-rain span:nth-child(8){left:82%; animation-duration:17s; animation-delay:3s;}
+    .falling-rain span:nth-child(9){left:93%; animation-duration:12s; animation-delay:2s;}
+
+    @keyframes fall{
+      0%{transform:translateY(-80px) rotate(0deg); opacity:0;}
+      10%{opacity:.17;}
+      85%{opacity:.17;}
+      100%{transform:translateY(115vh) rotate(360deg); opacity:0;}
+    }
+
+    .page{
+      position:relative;
+      z-index:2;
+      width:min(1150px, calc(100% - 28px));
+      margin:0 auto;
+      padding:34px 0 70px;
+    }
+
+    .hero{
+      text-align:center;
+      padding:36px 0 26px;
+    }
+
+    .kicker{
+      display:inline-flex;
+      padding:10px 17px;
+      border-radius:999px;
+      background:rgba(255,255,255,.70);
+      border:1px solid rgba(255,255,255,.92);
+      box-shadow:var(--shadow-soft);
+      letter-spacing:3px;
+      text-transform:uppercase;
+      font-size:12px;
+      font-weight:900;
+      color:var(--azul-profundo);
+      margin-bottom:18px;
+    }
+
+    h1{
+      font-family:var(--script);
+      font-size:clamp(54px,10vw,96px);
+      line-height:.9;
+      color:var(--azul-profundo);
+      font-weight:400;
+      text-shadow:0 12px 30px rgba(255,255,255,.85);
+      margin-bottom:12px;
+    }
+
+    .hero p{
+      max-width:780px;
+      margin:0 auto;
+      line-height:1.7;
+      color:#456575;
+      font-size:17px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+      align-items:start;
+      margin-top:22px;
+    }
+
+    .card{
+      border-radius:var(--radius);
+      padding:26px;
+      background:var(--glass);
+      border:1px solid rgba(255,255,255,.88);
+      box-shadow:var(--shadow);
+      backdrop-filter:blur(18px);
+    }
+
+    h2{
+      color:var(--azul-profundo);
+      font-family:var(--serif);
+      font-size:25px;
+      margin-bottom:16px;
+    }
+
+    .notice{
+      border-left:5px solid var(--oro);
+      margin-top:18px;
+      line-height:1.65;
+    }
+
+    .form-group{
+      margin-bottom:14px;
+    }
+
+    label{
+      display:block;
+      color:var(--azul-profundo);
+      font-weight:900;
+      margin-bottom:8px;
+    }
+
+    input,
+    textarea{
+      width:100%;
+      border:1px solid rgba(18,57,82,.15);
+      border-radius:17px;
+      padding:14px 15px;
+      font-size:16px;
+      color:var(--azul-profundo);
+      background:rgba(255,255,255,.82);
+      outline:none;
+      font-family:var(--sans);
+    }
+
+    textarea{
+      min-height:145px;
+      resize:vertical;
+      line-height:1.55;
+    }
+
+    .field-row{
+      display:grid;
+      grid-template-columns:1fr 130px;
+      gap:12px;
+    }
+
+    .btn{
+      appearance:none;
+      border:0;
+      border-radius:999px;
+      padding:14px 20px;
+      min-height:48px;
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      cursor:pointer;
+      text-decoration:none;
+      font-weight:900;
+      line-height:1;
+      transition:transform .18s ease, box-shadow .18s ease;
+      box-shadow:0 14px 28px rgba(44,135,183,.20);
+      font-size:14px;
+    }
+
+    .btn:hover{
+      transform:translateY(-2px);
+      box-shadow:0 18px 35px rgba(44,135,183,.28);
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--azul-profundo),#2b6e91);
+      color:white;
+    }
+
+    .btn-light{
+      background:linear-gradient(135deg,#ffffff,#d3f2ff);
+      color:var(--azul-profundo);
+    }
+
+    .btn-outline{
+      background:rgba(255,255,255,.60);
+      color:var(--azul-profundo);
+      border:1px solid rgba(18,57,82,.14);
+      box-shadow:none;
+    }
+
+    .actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .output{
+      margin-top:16px;
+      padding:16px;
+      border-radius:18px;
+      background:rgba(18,57,82,.06);
+      color:var(--azul-profundo);
+      line-height:1.6;
+      word-break:break-all;
+      font-size:14px;
+      min-height:58px;
+    }
+
+    .help{
+      color:#617f90;
+      font-size:13px;
+      line-height:1.55;
+      margin-top:8px;
+    }
+
+    .batch-table{
+      margin-top:16px;
+      overflow:auto;
+      border-radius:20px;
+      border:1px solid rgba(18,57,82,.10);
+      display:none;
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:720px;
+      background:rgba(255,255,255,.72);
+    }
+
+    th,td{
+      padding:13px;
+      text-align:left;
+      border-bottom:1px solid rgba(18,57,82,.08);
+      vertical-align:top;
+      font-size:14px;
+    }
+
+    th{
+      color:var(--azul-profundo);
+      background:rgba(223,245,255,.90);
+      font-weight:900;
+    }
+
+    .mini-btn{
+      border:0;
+      cursor:pointer;
+      border-radius:999px;
+      padding:10px 12px;
+      font-weight:900;
+      background:var(--azul-profundo);
+      color:#fff;
+      white-space:nowrap;
+      margin:0 4px 4px 0;
+    }
+
+    .preview{
+      margin-top:20px;
+      border-radius:28px;
+      overflow:hidden;
+      background:white;
+      border:1px solid rgba(255,255,255,.9);
+      box-shadow:var(--shadow-soft);
+    }
+
+    .preview-head{
+      padding:18px;
+      background:linear-gradient(135deg,#fff,#dff5ff);
+      color:var(--azul-profundo);
+      font-weight:900;
+    }
+
+    .preview-body{
+      padding:20px;
+      text-align:center;
+    }
+
+    .preview-name{
+      font-family:var(--serif);
+      color:var(--azul-profundo);
+      font-size:28px;
+      margin-bottom:8px;
+    }
+
+    .preview-pass{
+      display:inline-flex;
+      padding:10px 14px;
+      border-radius:999px;
+      background:#eef9ff;
+      color:var(--azul-profundo);
+      font-weight:900;
+    }
+
+    @media(max-width:900px){
+      .grid{grid-template-columns:1fr;}
+    }
+
+    @media(max-width:560px){
+      .page{width:min(100% - 22px, 1150px);padding-top:20px;}
+      .card{padding:20px;}
+      .field-row{grid-template-columns:1fr;}
+      .actions{flex-direction:column;}
+      .btn{width:100%;}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="falling-rain" aria-hidden="true">
+    <span>⏰</span><span>☕</span><span>🐇</span><span>🕰️</span><span>🐰</span>
+    <span>☕</span><span>⏱️</span><span>🐇</span><span>☕</span>
+  </div>
+
+  <main class="page">
+    <section class="hero">
+      <div class="kicker">Administrador de invitaciones</div>
+      <h1>Generador de Pases</h1>
+      <p>
+        Genera el link personalizado para cada familia o invitado.
+        La invitación principal debe llamarse <strong>index.html</strong> y este archivo debe llamarse <strong>generador.html</strong>.
+      </p>
+
+      <div class="card notice">
+        <strong>Funcionamiento:</strong> este generador crea links con nombre y número de pases.
+        Para envío automático masivo real por WhatsApp se necesita WhatsApp Business API, Make/Zapier o un sistema externo.
+        Aquí puedes generar el link y abrir WhatsApp con el mensaje listo.
+      </div>
+    </section>
+
+    <div class="grid">
+      <section class="card">
+        <h2>1 invitación personalizada</h2>
+
+        <div class="form-group">
+          <label>URL de la invitación principal</label>
+          <input id="baseUrl" type="url" placeholder="https://tu-proyecto.vercel.app/index.html">
+          <p class="help">Se llena sola si este archivo está en la misma carpeta que index.html.</p>
+        </div>
+
+        <div class="form-group">
+          <label>Nombre de familia o invitado</label>
+          <input id="inputName" type="text" placeholder="Ejemplo: Familia Pérez López">
+        </div>
+
+        <div class="field-row">
+          <div class="form-group">
+            <label>Teléfono del invitado, opcional</label>
+            <input id="inputPhone" type="tel" placeholder="Ejemplo: 2211234567">
+          </div>
+
+          <div class="form-group">
+            <label>Pases</label>
+            <input id="inputPasses" type="number" min="1" value="2">
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" onclick="generateSingle()">Generar link</button>
+          <button class="btn btn-outline" onclick="copySingleLink()">Copiar link</button>
+          <button class="btn btn-light" onclick="openSingleWhatsapp()">Enviar WhatsApp</button>
+          <button class="btn btn-light" onclick="previewSingle()">Probar invitación</button>
+        </div>
+
+        <div class="output" id="singleOutput">Aquí aparecerá el link personalizado.</div>
+
+        <div class="preview">
+          <div class="preview-head">Vista previa del pase</div>
+          <div class="preview-body">
+            <div class="preview-name" id="previewName">Invitado especial</div>
+            <div class="preview-pass">🎟️ <span id="previewPasses">1</span> pases</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Lista de invitados</h2>
+
+        <div class="form-group">
+          <label>Invitados en lote</label>
+          <textarea id="batchInput" placeholder="Familia Pérez López | 4 | 2211234567
+Tía Lupita | 2 | 2229876543
+Familia Romero | 5"></textarea>
+          <p class="help">Formato por línea: <strong>Nombre | Pases | Teléfono opcional</strong></p>
+        </div>
+
+        <div class="actions">
+          <button class="btn btn-primary" onclick="generateBatch()">Generar lista</button>
+          <button class="btn btn-outline" onclick="copyBatchLinks()">Copiar todos los links</button>
+        </div>
+
+        <div class="batch-table" id="batchTable">
+          <table>
+            <thead>
+              <tr>
+                <th>Invitado</th>
+                <th>Pases</th>
+                <th>Link</th>
+                <th>Acción</th>
+              </tr>
+            </thead>
+            <tbody id="batchRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const CONFIG = {
+      quinceanera: "Hannia Victoria Romero Barra"
+    };
+
+    let singleGenerated = "";
+    let singleWhatsappUrl = "";
+    let batchLinksText = "";
+
+    function autoFillBaseUrl(){
+      const current = window.location.href.split("?")[0].split("#")[0];
+      let base = current;
+
+      if(base.endsWith("/generador.html")){
+        base = base.replace("/generador.html", "/index.html");
+      } else if(base.endsWith("/")){
+        base = base + "index.html";
+      } else {
+        const parts = base.split("/");
+        parts[parts.length - 1] = "index.html";
+        base = parts.join("/");
+      }
+
+      document.getElementById("baseUrl").value = base;
+    }
+
+    function normalizePhone(phone){
+      const digits = String(phone || "").replace(/\D/g, "");
+      if(!digits) return "";
+      if(digits.startsWith("52")) return digits;
+      return "52" + digits;
+    }
+
+    function getBaseUrl(){
+      let base = document.getElementById("baseUrl").value.trim();
+      if(!base){
+        autoFillBaseUrl();
+        base = document.getElementById("baseUrl").value.trim();
+      }
+      return base;
+    }
+
+    function makeInvitationLink(name, passes){
+      const base = getBaseUrl();
+      return `${base}?invitado=${encodeURIComponent(name)}&pases=${encodeURIComponent(passes)}`;
+    }
+
+    function makeGuestMessage(name, passes, link){
+      return `Hola ${name}, con mucho cariño te compartimos tu invitación personalizada para los XV años de Hannia Victoria.\n\nPases asignados: ${passes}\n\nAbre tu invitación aquí:\n${link}\n\nPor favor confirma tu asistencia desde la invitación.`;
+    }
+
+    function generateSingle(){
+      const name = document.getElementById("inputName").value.trim();
+      const passes = document.getElementById("inputPasses").value.trim();
+      const phone = normalizePhone(document.getElementById("inputPhone").value);
+
+      if(!name){
+        alert("Escribe el nombre del invitado o familia.");
+        return;
+      }
+
+      if(!passes || Number(passes) < 1){
+        alert("Escribe un número válido de pases.");
+        return;
+      }
+
+      singleGenerated = makeInvitationLink(name, passes);
+      const msg = makeGuestMessage(name, passes, singleGenerated);
+
+      singleWhatsappUrl = phone
+        ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+        : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+      document.getElementById("singleOutput").innerHTML =
+        `<strong>Link personalizado:</strong><br>${singleGenerated}<br><br><strong>Mensaje para WhatsApp:</strong><br>${msg.replace(/\n/g,"<br>")}`;
+
+      document.getElementById("previewName").textContent = name;
+      document.getElementById("previewPasses").textContent = passes;
+    }
+
+    function copySingleLink(){
+      if(!singleGenerated){
+        alert("Primero genera un link.");
+        return;
+      }
+
+      navigator.clipboard.writeText(singleGenerated)
+        .then(() => alert("Link copiado."))
+        .catch(() => alert("No se pudo copiar. Copia el link manualmente."));
+    }
+
+    function openSingleWhatsapp(){
+      if(!singleWhatsappUrl){
+        generateSingle();
+      }
+
+      if(singleWhatsappUrl){
+        window.open(singleWhatsappUrl, "_blank");
+      }
+    }
+
+    function previewSingle(){
+      if(!singleGenerated){
+        generateSingle();
+      }
+
+      if(singleGenerated){
+        window.open(singleGenerated, "_blank");
+      }
+    }
+
+    function generateBatch(){
+      const raw = document.getElementById("batchInput").value.trim();
+
+      if(!raw){
+        alert("Pega o escribe la lista de invitados.");
+        return;
+      }
+
+      const rows = raw.split(/\n+/).map(line => line.trim()).filter(Boolean);
+      const tbody = document.getElementById("batchRows");
+      tbody.innerHTML = "";
+      batchLinksText = "";
+
+      rows.forEach((line, index) => {
+        const parts = line.split("|").map(p => p.trim());
+        const name = parts[0] || `Invitado ${index + 1}`;
+        const passes = parts[1] || "1";
+        const phone = normalizePhone(parts[2] || "");
+
+        const link = makeInvitationLink(name, passes);
+        const msg = makeGuestMessage(name, passes, link);
+        const whatsappUrl = phone
+          ? `https://wa.me/${phone}?text=${encodeURIComponent(msg)}`
+          : `https://wa.me/?text=${encodeURIComponent(msg)}`;
+
+        batchLinksText += `${name} | ${passes} pases | ${link}\n`;
+
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${escapeHtml(name)}</strong></td>
+          <td>${escapeHtml(passes)}</td>
+          <td>${escapeHtml(link)}</td>
+          <td>
+            <button class="mini-btn" onclick="copyText('${encodeURIComponent(link)}')">Copiar</button>
+            <button class="mini-btn" onclick="window.open('${whatsappUrl}', '_blank')">WhatsApp</button>
+            <button class="mini-btn" onclick="window.open('${link}', '_blank')">Probar</button>
+          </td>
+        `;
+
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("batchTable").style.display = "block";
+    }
+
+    function copyBatchLinks(){
+      if(!batchLinksText){
+        alert("Primero genera la lista.");
+        return;
+      }
+
+      navigator.clipboard.writeText(batchLinksText)
+        .then(() => alert("Todos los links fueron copiados."))
+        .catch(() => alert("No se pudo copiar. Copia manualmente desde la tabla."));
+    }
+
+    function copyText(encodedText){
+      const text = decodeURIComponent(encodedText);
+      navigator.clipboard.writeText(text)
+        .then(() => alert("Copiado."))
+        .catch(() => alert("No se pudo copiar."));
+    }
+
+    function escapeHtml(text){
+      return String(text)
+        .replaceAll("&","&amp;")
+        .replaceAll("<","&lt;")
+        .replaceAll(">","&gt;")
+        .replaceAll('"',"&quot;")
+        .replaceAll("'","&#039;");
+    }
+
+    autoFillBaseUrl();
+  </script>
+</body>
+</html>
